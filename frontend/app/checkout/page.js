@@ -109,7 +109,7 @@ function CheckoutForm() {
           {errors.street && <p className="mt-1 text-xs text-red-600">{errors.street}</p>}
         </div>
 
-        <div className="grid grid-cols-2 gap-4">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <div>
             <label className="mb-1 block text-sm font-medium text-gray-700">City</label>
             <input className="input" value={form.city} onChange={(e) => setForm({ ...form, city: e.target.value })} />
@@ -122,7 +122,7 @@ function CheckoutForm() {
           </div>
         </div>
 
-        <div className="grid grid-cols-2 gap-4">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <div>
             <label className="mb-1 block text-sm font-medium text-gray-700">Postal code</label>
             <input className="input" value={form.postalCode} onChange={(e) => setForm({ ...form, postalCode: e.target.value })} />

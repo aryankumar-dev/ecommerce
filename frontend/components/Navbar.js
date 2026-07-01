@@ -10,6 +10,7 @@ export default function Navbar() {
   const { user, logout } = useAuth();
   const { cartCount } = useCart();
   const [menuOpen, setMenuOpen] = useState(false);
+  const [mobileNavOpen, setMobileNavOpen] = useState(false);
   const pathname = usePathname();
 
   const dashboardLink =
@@ -41,6 +42,21 @@ export default function Navbar() {
         </div>
 
         <div className="flex items-center gap-4">
+          <button
+            onClick={() => setMobileNavOpen((prev) => !prev)}
+            className="text-gray-700 hover:text-brand-600 sm:hidden"
+            aria-label="Toggle navigation menu"
+            aria-expanded={mobileNavOpen}
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+              {mobileNavOpen ? (
+                <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
+              ) : (
+                <path strokeLinecap="round" strokeLinejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+              )}
+            </svg>
+          </button>
+
           <Link href="/cart" className={`relative ${isActive('/cart') ? 'text-brand-600' : 'text-gray-700 hover:text-brand-600'}`}>
             <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
               <path strokeLinecap="round" strokeLinejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
@@ -108,6 +124,17 @@ export default function Navbar() {
           )}
         </div>
       </nav>
+
+      {mobileNavOpen && (
+        <div className="flex flex-col gap-1 border-t border-gray-200 px-4 py-3 sm:hidden">
+          <Link href="/" onClick={() => setMobileNavOpen(false)} className={`py-2 ${navLinkClass('/')}`}>
+            Home
+          </Link>
+          <Link href="/products" onClick={() => setMobileNavOpen(false)} className={`py-2 ${navLinkClass('/products')}`}>
+            Products
+          </Link>
+        </div>
+      )}
     </header>
   );
 }

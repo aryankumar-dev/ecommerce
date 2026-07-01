@@ -90,12 +90,12 @@ export default function ProductDetailPage() {
             )}
           </div>
           {images.length > 1 && (
-            <div className="flex gap-2">
+            <div className="flex flex-wrap gap-2">
               {images.map((img, idx) => (
                 <button
                   key={img + idx}
                   onClick={() => setActiveImage(idx)}
-                  className={`relative h-16 w-16 overflow-hidden rounded-md border-2 ${
+                  className={`relative h-16 w-16 flex-shrink-0 overflow-hidden rounded-md border-2 ${
                     idx === activeImage ? 'border-brand-600' : 'border-transparent'
                   }`}
                 >
